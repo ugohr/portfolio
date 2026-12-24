@@ -1,13 +1,511 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: 'Bogart';
+  src: url('./fonts/bogart.woff2') format('woff2');
+  font-display: swap;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root {
+  --ink: #2a0e22;
+  --pink: #f4a9c0;
+  --yolk: #f2c56b;
+  --milk: #fff8f5;
+  --page: var(--pink);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --display: 'Bogart', Georgia, serif;
+  color: var(--ink);
+  background: var(--page);
+  font: 400 1.125rem/1.5 'Hanken Grotesk Variable', system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  color: var(--milk);
+  background: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--milk);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+.button:hover {
+  color: var(--milk);
+  background: var(--ink);
+}
+
+/* Opening */
+
+.header {
+  position: fixed;
+  z-index: 10;
+  top: 1.25rem;
+  right: var(--gutter);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(2rem, 7svh, 4.5rem);
+  min-height: 88svh;
+  padding: 6rem var(--gutter) 9svh;
+}
+
+.hero-name {
+  margin-left: -0.05em;
+  /* One name per line, the longer one filling the width */
+  width: min-content;
+  font-size: min(16.4vw, 36svh);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.hero-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 3rem;
+  align-items: start;
+}
+
+.hero-role {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.hero-intro {
+  max-width: 34em;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+}
+
+/* Devices */
+
+.stage {
+  --laptop: min(58vw, 118svh);
+  --phone: min(82svh, 52rem);
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 25vw);
+  gap: clamp(1.5rem, 3vw, 4rem);
+  align-items: center;
+  height: 100svh;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.devices {
+  display: grid;
+  place-items: center;
+}
+
+.devices > * {
+  grid-area: 1 / 1;
+}
+
+.laptop {
+  width: var(--laptop);
+  max-width: 100%;
+  /* Seen from the height of the hinge: the lid folds onto the base, never below
+     it. From this distance, the closed lid is as wide as the base. */
+  perspective: calc(var(--laptop) * 3.8);
+  perspective-origin: 50% 97%;
+  transform-origin: 50% 100%;
+}
+
+.laptop-lid {
+  width: 86%;
+  margin: 0 auto;
+  padding: 1.1%;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: #17131a;
+  transform: rotateX(var(--lid, 0deg));
+  transform-origin: 50% 100%;
+}
+
+.laptop-lid .screen {
+  aspect-ratio: 16 / 10;
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+
+.laptop-base {
+  height: clamp(9px, 1.5vw, 20px);
+  border-radius: 3px 3px 1.2rem 1.2rem;
+  background: linear-gradient(#a39da8, #a39da8) 50% 0 / 15% 38% no-repeat,
+    linear-gradient(#e9e5eb, #b9b2be);
+}
+
+.phone {
+  position: relative;
+  height: var(--phone);
+  padding: calc(var(--phone) * 0.013);
+  border-radius: calc(var(--phone) * 0.07);
+  background: #17131a;
+  box-shadow: 0 0 0 2px #6b6270;
+}
+
+.phone .screen {
+  height: 100%;
+  aspect-ratio: 1206 / 2622;
+  border-radius: calc(var(--phone) * 0.058);
+}
+
+.phone-island {
+  position: absolute;
+  top: 2.9%;
+  left: 50%;
+  width: 29%;
+  height: 3.6%;
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  /* Safari only clips moving children to the rounded corners this way */
+  isolation: isolate;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Project details */
+
+.infos {
+  display: grid;
+  align-items: center;
+}
+
+.info {
+  grid-area: 1 / 1;
+}
+
+.infos .info {
+  /* Not hidden from the tab order: focusing a link scrolls to its project */
+  opacity: 0;
+  transform: translateY(1.5rem);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.35s;
+}
+
+.infos .info[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.1s;
+}
+
+.info-name {
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.info-status {
+  width: fit-content;
+  margin-top: 1rem;
+  padding: 0.2rem 0.9rem;
+  border-radius: 99px;
+  color: var(--milk);
+  background: var(--ink);
+  font-weight: 600;
+}
+
+.info-description {
+  margin-top: 1.25rem;
+}
+
+.info-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  margin-top: 1.25rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Without motion */
+
+.project {
+  --laptop: min(52vw, 50rem);
+  --phone: 34rem;
+  display: flex;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  justify-content: center;
+  padding: 5rem var(--gutter);
+}
+
+.project .info {
+  flex: 0 1 26rem;
+}
+
+/* Reaches under the rounded corners of the section that follows */
+.project:last-child {
+  margin-bottom: -4.5rem;
+  padding-bottom: 9.5rem;
+}
+
+/* Skills */
+
+.skills {
+  position: relative;
+  padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+  border-radius: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem) 0 0;
+  color: var(--pink);
+  background: var(--ink);
+}
+
+.section-title {
+  max-width: 14em;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 3.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.skills-group {
+  margin-bottom: 1.5rem;
+  color: var(--yolk);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.skill + .skill {
+  margin-top: 1.1rem;
+}
+
+.skill dt {
+  color: var(--milk);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(5rem, 11vw, 10rem) var(--gutter) 4rem;
+  background: var(--yolk);
+}
+
+.contact-email {
+  display: inline-block;
+  margin: clamp(2.5rem, 6vw, 5rem) 0 2.5rem;
+  font-size: clamp(1.5rem, 3.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.contact-link {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.contact a:hover {
+  text-decoration: none;
+}
+
+/* Upright screens: the details go under the device */
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .header {
+    top: 0.75rem;
+  }
+
+  .hero-text {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    --laptop: min(100vw - 2 * var(--gutter), 66svh);
+    --phone: 45svh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 47svh minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 4.25rem;
+  }
+
+  .devices {
+    align-self: center;
+  }
+
+  .infos {
+    align-self: start;
+  }
+
+  .info {
+    align-self: start;
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .stage .info {
+    font-size: 1rem;
+  }
+
+  .stage .info-name {
+    font-size: clamp(1.75rem, 7.5vw, 3rem);
+  }
+
+  .stage .info-status,
+  .stage .info-description,
+  .stage .info-tech {
+    margin-top: 0.7rem;
+  }
+
+  .stage .info-links {
+    margin-top: 1rem;
+  }
+
+  .project {
+    --laptop: 100%;
+    flex-direction: column;
+  }
+
+  .project .info {
+    flex: none;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 700px) {
+  .stage {
+    --phone: 39svh;
+    grid-template-rows: 40svh minmax(0, 1fr);
+  }
+
+  .stage .info {
+    line-height: 1.4;
+  }
+}
+
+/* Phones on their side */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .hero-name {
+    font-size: min(16.4vw, 27svh);
+  }
+
+  .stage .info {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .stage .info-name {
+    font-size: 1.75rem;
+  }
+
+  .stage .info-status,
+  .stage .info-description,
+  .stage .info-tech,
+  .stage .info-links {
+    margin-top: 0.6rem;
+  }
 }
